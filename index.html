@@ -156,7 +156,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ชื่อเล่นของคุณ <span class="text-amber-400">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input type="text" id="nickname" required placeholder="เช่น ไวน์, เทรน, บอย" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                            <input type="text" id="nickname" name="ชื่อเล่น" required placeholder="เช่น ไวน์, เทรน, บอย" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
                         </div>
                     </div>
 
@@ -164,7 +164,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">อายุ / ช่วงวัย <span class="text-amber-400">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-cake-candles absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input type="text" id="age" required placeholder="เช่น 17 ปี, 20+, ม.ปลาย" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                            <input type="text" id="age" name="อายุ" required placeholder="เช่น 17 ปี, 20+, ม.ปลาย" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
                         </div>
                     </div>
 
@@ -172,7 +172,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ชื่อบัญชี Discord Tag <span class="text-amber-400">*</span></label>
                         <div class="relative">
                             <i class="fa-brands fa-discord absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input type="text" id="discordTag" required placeholder="เช่น wine_kr" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                            <input type="text" id="discordTag" name="Discord_Tag" required placeholder="เช่น wine_kr" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
                         </div>
                     </div>
 
@@ -180,7 +180,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">เวลาที่สะดวกเข้าเล่นเกมประจำ <span class="text-amber-400">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-clock absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input type="text" id="playtime" required placeholder="เช่น ช่วงเย็น 18.00 - 22.00 น." class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                            <input type="text" id="playtime" name="เวลาที่สะดวกเล่น" required placeholder="เช่น ช่วงเย็น 18.00 - 22.00 น." class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
                         </div>
                     </div>
                 </div>
@@ -205,7 +205,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ชื่อตัวละครในโรล / Roblox Name <span class="text-amber-400">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input type="text" id="icName" required placeholder="เช่น Renjiro_Kazama (เรนจิโร่)" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                            <input type="text" id="icName" name="ชื่อตัวละคร_Roblox" required placeholder="เช่น Renjiro_Kazama (เรนจิโร่)" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
                         </div>
                     </div>
 
@@ -213,7 +213,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">เพศของตัวละคร <span class="text-amber-400">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-venus-mars absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <select id="gender" required class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 appearance-none cursor-pointer">
+                            <select id="gender" name="เพศตัวละคร" required class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 appearance-none cursor-pointer">
                                 <option value="" disabled selected class="bg-zinc-900 text-zinc-500">-- เลือกเพศตัวละคร --</option>
                                 <option value="ชาย (Male)" class="bg-zinc-900">ชาย (Male)</option>
                                 <option value="หญิง (Female)" class="bg-zinc-900">หญิง (Female)</option>
@@ -227,7 +227,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">โรงเรียน / สังกัด / แก๊ง <span class="text-amber-400">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-building-shield absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input type="text" id="faction" required placeholder="เช่น โรงเรียนสุซุรัน, อิสระ" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                            <input type="text" id="faction" name="สังกัด_โรงเรียน" required placeholder="เช่น โรงเรียนสุซุรัน, อิสระ" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
                         </div>
                     </div>
 
@@ -235,7 +235,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">อาชีพ / ตำแหน่งหน้าที่ <span class="text-amber-400">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-briefcase absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input type="text" id="occupation" required placeholder="เช่น นักเรียน, ประธานนักเรียน" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                            <input type="text" id="occupation" name="อาชีพ_ตำแหน่ง" required placeholder="เช่น นักเรียน, ประธานนักเรียน" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
                         </div>
                     </div>
 
@@ -243,7 +243,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ระดับแรงค์ / ชั้นปี <span class="text-amber-400">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-ranking-star absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input type="text" id="rank" required placeholder="เช่น ม.ปลาย ปี 2, Grade-A" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                            <input type="text" id="rank" name="ระดับแรงค์_ชั้นปี" required placeholder="เช่น ม.ปลาย ปี 2, Grade-A" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
                         </div>
                     </div>
 
@@ -251,7 +251,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">สไตล์การเล่น Roleplay <span class="text-amber-400">*</span></label>
                         <div class="relative">
                             <i class="fa-solid fa-masks-theater absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input type="text" id="rpStyle" required placeholder="เช่น สายลุยบู๊, สายเรียบร้อย" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                            <input type="text" id="rpStyle" name="สไตล์การเล่น_RP" required placeholder="เช่น สายลุยบู๊, สายเรียบร้อย" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
                         </div>
                     </div>
 
@@ -259,7 +259,7 @@
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ทักษะเด่น / การต่อสู้ที่ถนัด</label>
                         <div class="relative">
                             <i class="fa-solid fa-hand-fist absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input type="text" id="skill" placeholder="เช่น หมัดลุยเดี่ยว, ดาบเคนโด" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                            <input type="text" id="skill" name="ทักษะเด่น" placeholder="เช่น หมัดลุยเดี่ยว, ดาบเคนโด" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
                         </div>
                     </div>
                 </div>
@@ -282,12 +282,12 @@
                 <div class="space-y-4">
                     <div>
                         <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ข้อความแนะนำตัว / สโลแกนประจำตัว</label>
-                        <textarea id="bio" rows="3" placeholder="เช่น ยินดีที่ได้รู้จักทุกคนครับ ฝากตัวด้วยครับ ✨" class="custom-input w-full px-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600 resize-none"></textarea>
+                        <textarea id="bio" name="ข้อความฝากถึงเพื่อน" rows="3" placeholder="เช่น ยินดีที่ได้รู้จักทุกคนครับ ฝากตัวด้วยครับ ✨" class="custom-input w-full px-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600 resize-none"></textarea>
                     </div>
 
                     <div class="pt-2">
                         <label class="flex items-start gap-3 cursor-pointer">
-                            <input type="checkbox" id="agreeTerms" required class="mt-1 w-4 h-4 rounded border-zinc-700 text-amber-500 bg-zinc-900 cursor-pointer">
+                            <input type="checkbox" id="agreeTerms" name="ยอมรับกฎระเบียบ" required class="mt-1 w-4 h-4 rounded border-zinc-700 text-amber-500 bg-zinc-900 cursor-pointer">
                             <span class="text-xs text-zinc-400">
                                 ฉันยอมรับปฏิบัติตามกฎระเบียบของชุมชน **Gakuran Roblox** <span class="text-amber-400">*</span>
                             </span>
@@ -400,21 +400,50 @@
             input.addEventListener('change', updateProgress);
         });
 
-        // Form Submit
-        function handleFormSubmit(e) {
+        // Form Submit with Formspree Integration
+        async function handleFormSubmit(e) {
             e.preventDefault();
-            confetti({
-                particleCount: 100,
-                spread: 70,
-                origin: { y: 0.6 },
-                colors: ['#F59E0B', '#FBBF24', '#FFFFFF']
-            });
+            const form = e.target;
+            const submitBtn = document.getElementById('submitBtn');
+            const originalBtnText = submitBtn.innerHTML;
 
-            const modal = document.getElementById('successModal');
-            const modalContent = document.getElementById('modalContent');
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            modalContent.classList.remove('scale-90');
-            modalContent.classList.add('scale-100');
+            // Display loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> กำลังส่งข้อมูล...';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('https://formspree.io/f/mqpzqlpy', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    confetti({
+                        particleCount: 100,
+                        spread: 70,
+                        origin: { y: 0.6 },
+                        colors: ['#F59E0B', '#FBBF24', '#FFFFFF']
+                    });
+
+                    const modal = document.getElementById('successModal');
+                    const modalContent = document.getElementById('modalContent');
+                    modal.classList.remove('opacity-0', 'pointer-events-none');
+                    modalContent.classList.remove('scale-90');
+                    modalContent.classList.add('scale-100');
+                } else {
+                    alert('เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง');
+                }
+            } catch (error) {
+                alert('เกิดข้อผิดพลาดในการเชื่อมต่อระบบ กรุณาลองใหม่อีกครั้ง');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
         }
 
         function closeSuccessModal() {
@@ -438,4 +467,3 @@
     </script>
 </body>
 </html>
-
