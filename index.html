@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gakuran Roblox Community | แบบฟอร์มลงทะเบียนสมาชิก</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#F59E0B',
+                            goldLight: '#FBBF24',
+                            darkBg: '#09090B',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090B;
+            color: #F4F4F5;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090B; }
+        ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D97706; }
+
+        .glass-panel {
+            background: rgba(18, 18, 21, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .custom-input {
+            background-color: #141417;
+            border: 1px solid #27272A;
+            transition: all 0.3s ease;
+        }
+        .custom-input:focus {
+            border-color: #F59E0B;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
+            background-color: #18181C;
+            outline: none;
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #FFF 0%, #FBBF24 50%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative font-sans text-zinc-100 flex flex-col justify-between selection:bg-amber-500 selection:text-black">
+
+    <!-- Particle Animation Canvas -->
+    <canvas id="particleCanvas" class="bg-particles"></canvas>
+
+    <!-- Glow Backdrops -->
+    <div class="fixed -top-40 -left-40 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="fixed -bottom-40 -right-40 w-96 h-96 bg-amber-700/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-20 relative z-10 w-full">
+
+        <!-- Header -->
+        <header class="text-center mb-8 relative">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-amber-500/30 text-xs font-outfit text-amber-300 shadow-lg mb-5 animate-float">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                <span>GAKURAN ROBLOX COMMUNITY</span>
+                <span class="text-amber-500/60">•</span>
+                <span class="text-zinc-400">MEMBERSHIP FORM</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-gradient-gold mb-3">
+                ✦ แบบฟอร์มลงทะเบียนสมาชิก ✦
+            </h1>
+            <p class="text-zinc-400 text-sm sm:text-base font-light max-w-lg mx-auto leading-relaxed">
+                ก้าวแรกสู่สังคมสุดเท่ อบอุ่น และเป็นกันเอง โปรดกรอกข้อมูลตามความเป็นจริงเพื่อยืนยันตัวตนในชุมชนของเรา
+            </p>
+
+            <!-- Progress Bar -->
+            <div class="mt-8 max-w-md mx-auto bg-zinc-900/80 p-3 rounded-2xl border border-zinc-800/80 glass-panel">
+                <div class="flex justify-between items-center text-xs mb-2">
+                    <span class="text-zinc-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check text-amber-400"></i> ความคืบหน้าการกรอกข้อมูล
+                    </span>
+                    <span id="progressText" class="font-outfit font-semibold text-amber-400">0%</span>
+                </div>
+                <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-amber-600 to-amber-400 w-0 transition-all duration-500 ease-out rounded-full"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Form -->
+        <form id="gakuranRegistrationForm" onsubmit="handleFormSubmit(event)" class="space-y-8">
+            
+            <!-- SECTION 1: OOC Profile -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-zinc-800/80 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-amber-400 to-amber-600"></div>
+                
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-lg">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-semibold text-zinc-100">1. ข้อมูลผู้เล่นส่วนตัว (OOC Profile)</h2>
+                        <p class="text-xs text-zinc-400">ข้อมูลจริงสำหรับการทำความรู้จักกันในชุมชน</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ชื่อเล่นของคุณ <span class="text-amber-400">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="nickname" required placeholder="เช่น ไวน์, เทรน, บอย" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">อายุ / ช่วงวัย <span class="text-amber-400">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-cake-candles absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="age" required placeholder="เช่น 17 ปี, 20+, ม.ปลาย" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ชื่อบัญชี Discord Tag <span class="text-amber-400">*</span></label>
+                        <div class="relative">
+                            <i class="fa-brands fa-discord absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="discordTag" required placeholder="เช่น wine_kr" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">เวลาที่สะดวกเข้าเล่นเกมประจำ <span class="text-amber-400">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-clock absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="playtime" required placeholder="เช่น ช่วงเย็น 18.00 - 22.00 น." class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: Roleplay Profile -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-zinc-800/80 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-amber-400 to-amber-600"></div>
+
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-lg">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-semibold text-zinc-100">2. ข้อมูลตัวละครในโลก Roblox (Roleplay Profile)</h2>
+                        <p class="text-xs text-zinc-400">อัตลักษณ์บทบาทตัวละครของคุณในเกม Gakuran</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ชื่อตัวละครในโรล / Roblox Name <span class="text-amber-400">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="icName" required placeholder="เช่น Renjiro_Kazama (เรนจิโร่)" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">เพศของตัวละคร <span class="text-amber-400">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-venus-mars absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <select id="gender" required class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 appearance-none cursor-pointer">
+                                <option value="" disabled selected class="bg-zinc-900 text-zinc-500">-- เลือกเพศตัวละคร --</option>
+                                <option value="ชาย (Male)" class="bg-zinc-900">ชาย (Male)</option>
+                                <option value="หญิง (Female)" class="bg-zinc-900">หญิง (Female)</option>
+                                <option value="อื่นๆ / ไม่ระบุ" class="bg-zinc-900">อื่นๆ / ไม่ระบุ (LGBTQ+)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">โรงเรียน / สังกัด / แก๊ง <span class="text-amber-400">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-building-shield absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="faction" required placeholder="เช่น โรงเรียนสุซุรัน, อิสระ" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">อาชีพ / ตำแหน่งหน้าที่ <span class="text-amber-400">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-briefcase absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="occupation" required placeholder="เช่น นักเรียน, ประธานนักเรียน" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ระดับแรงค์ / ชั้นปี <span class="text-amber-400">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-ranking-star absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="rank" required placeholder="เช่น ม.ปลาย ปี 2, Grade-A" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">สไตล์การเล่น Roleplay <span class="text-amber-400">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-masks-theater absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="rpStyle" required placeholder="เช่น สายลุยบู๊, สายเรียบร้อย" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ทักษะเด่น / การต่อสู้ที่ถนัด</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-hand-fist absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input type="text" id="skill" placeholder="เช่น หมัดลุยเดี่ยว, ดาบเคนโด" class="custom-input w-full pl-9 pr-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: Intro -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-zinc-800/80 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-amber-400 to-amber-600"></div>
+
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-lg">
+                        <i class="fa-solid fa-comment-dots"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-semibold text-zinc-100">3. ข้อความฝากถึงเพื่อนๆ (Intro)</h2>
+                        <p class="text-xs text-zinc-400">แนะนำตัวเองสั้นๆ เพื่อทำความรู้จักกัน</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-zinc-300 mb-2">ข้อความแนะนำตัว / สโลแกนประจำตัว</label>
+                        <textarea id="bio" rows="3" placeholder="เช่น ยินดีที่ได้รู้จักทุกคนครับ ฝากตัวด้วยครับ ✨" class="custom-input w-full px-4 py-3 rounded-xl text-sm text-zinc-100 placeholder-zinc-600 resize-none"></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="agreeTerms" required class="mt-1 w-4 h-4 rounded border-zinc-700 text-amber-500 bg-zinc-900 cursor-pointer">
+                            <span class="text-xs text-zinc-400">
+                                ฉันยอมรับปฏิบัติตามกฎระเบียบของชุมชน **Gakuran Roblox** <span class="text-amber-400">*</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                <button type="button" onclick="confirmReset()" class="w-full sm:w-1/3 py-4 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 font-medium text-sm rounded-2xl transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrows-rotate"></i> ล้างข้อมูล
+                </button>
+
+                <button type="submit" id="submitBtn" class="w-full sm:w-2/3 py-4 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 text-zinc-950 font-semibold text-base rounded-2xl transition-all shadow-[0_0_25px_rgba(245,158,11,0.3)] flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>ส่งแบบฟอร์มลงทะเบียน</span>
+                </button>
+            </div>
+
+        </form>
+
+        <footer class="mt-16 text-center border-t border-zinc-900 pt-8">
+            <p class="text-xs text-zinc-500 font-outfit">GAKURAN ROBLOX COMMUNITY © 2026</p>
+        </footer>
+
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-zinc-900 border border-amber-500/30 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl relative transform scale-90 transition-all duration-300" id="modalContent">
+            <div class="w-20 h-20 rounded-full bg-amber-500/10 border-2 border-amber-400 flex items-center justify-center text-amber-400 text-3xl mx-auto mb-5">
+                <i class="fa-solid fa-check animate-bounce"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gradient-gold mb-2">ลงทะเบียนสำเร็จแล้ว! ✨</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-6">
+                ยินดีต้อนรับเข้าสู่ **Gakuran Roblox Community** ข้อมูลของคุณได้รับการบันทึกเรียบร้อยแล้วค่ะ!
+            </p>
+            <button onclick="closeSuccessModal()" class="w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold rounded-xl transition-all">
+                เสร็จสิ้น / ปิดหน้าต่าง
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Particle Canvas
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = Math.random() * -0.5 - 0.1;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.y += this.speedY;
+                if (this.y < 0) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = `rgba(245, 158, 11, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 35; i++) { particles.push(new Particle()); }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Progress Calculation
+        const formInputs = document.querySelectorAll('#gakuranRegistrationForm input[required], #gakuranRegistrationForm select[required]');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        function updateProgress() {
+            let filledCount = 0;
+            formInputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    if (input.checked) filledCount++;
+                } else if (input.value.trim() !== '') {
+                    filledCount++;
+                }
+            });
+
+            const percent = Math.round((filledCount / formInputs.length) * 100);
+            progressBar.style.width = percent + '%';
+            progressText.textContent = percent + '%';
+        }
+
+        formInputs.forEach(input => {
+            input.addEventListener('input', updateProgress);
+            input.addEventListener('change', updateProgress);
+        });
+
+        // Form Submit
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#F59E0B', '#FBBF24', '#FFFFFF']
+            });
+
+            const modal = document.getElementById('successModal');
+            const modalContent = document.getElementById('modalContent');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-90');
+            modalContent.classList.add('scale-100');
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            const modalContent = document.getElementById('modalContent');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-90');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('gakuranRegistrationForm').reset();
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function confirmReset() {
+            if (confirm('ต้องการล้างข้อมูลทั้งหมดใช่หรือไม่?')) {
+                document.getElementById('gakuranRegistrationForm').reset();
+                updateProgress();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
+
